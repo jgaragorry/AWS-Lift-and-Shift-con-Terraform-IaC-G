@@ -1,15 +1,85 @@
-# Terraform local directories
+# ==============================================================================
+#  TERRAFORM - ARCHIVOS DE INFRAESTRUCTURA
+# ==============================================================================
+# Directorio local de plugins y módulos (se descarga con init)
 **/.terraform/*
 
-# Terraform state files
+# Archivos de Estado (EL TESORO - NUNCA SUBIR A GIT)
+# Contienen IPs, contraseñas, llaves y datos sensibles.
 *.tfstate
 *.tfstate.*
 
-# Crash logs
-crash.log
-
-# Exclude sensitive vars and plans
-*.tfvars
+# Archivos de Planificación
+# Contienen el "diff" de lo que se va a crear/borrar.
 *.tfplan
-override.tf
+
+# Archivos de Variables con Secretos
+# terraform.tfvars suele tener passwords. Usa *.auto.tfvars con cuidado.
+*.tfvars
+*.tfvars.json
+# Excepción: Mantener archivos de ejemplo para documentación
+!example.tfvars
+!*.example
+
+# Logs de error de Terraform
+crash.log
+crash.log.*
+
+# Configuraciones locales de CLI (Tokens de Terraform Cloud, etc)
+.terraformrc
+terraform.rc
+*.tfignore
+
+# ==============================================================================
+#  SEGURIDAD & CREDENCIALES (BLOCKER CRÍTICO)
+# ==============================================================================
+# Llaves privadas SSH (AWS PEMs)
 *.pem
+*.key
+*.p12
+*.pfx
+
+# Llaves públicas (Opcional: A veces se suben, pero mejor prevenir en la raíz)
+# *.pub
+
+# Credenciales de AWS locales (si por error se copiaron al folder)
+.aws/
+aws_creds
+credentials
+secrets
+
+# Archivos de entorno local
+.env
+.env.local
+
+# ==============================================================================
+#  IDE & EDITOR BASURA (SISTEMA OPERATIVO)
+# ==============================================================================
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# IntelliJ / JetBrains
+.idea/
+
+# Vim / Nano buffers
+*~
+*.swp
+*.swo
+
+# Mac OS X
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# ==============================================================================
+#  ARCHIVOS DE ESTE PROYECTO ESPECÍFICO
+# ==============================================================================
+# Logs generados por tus scripts
+audit_logs.txt
+*.log
+
+# Backups manuales que hayas hecho
+*.bak
+*.backup
