@@ -6,11 +6,11 @@ provider "aws" {
 # Definimos las etiquetas aquí para no repetirlas abajo.
 locals {
   common_tags = {
-    Project     = "Terraform-Backend-LiftShift" # Proyecto Específico
-    Environment = "Management"                  # Entorno de Gestión
-    Owner       = "devsecops@tu-empresa.com"    # Tu email
-    ManagedBy   = "Terraform-Bootstrap"         # Herramienta
-    CostCenter  = "Infrastructure-Core"         # Centro de Costos
+    Project     = "Terraform-Backend-LiftShift"
+    Environment = "Management"
+    Owner       = "devsecops@tu-empresa.com"
+    ManagedBy   = "Terraform-Bootstrap"
+    CostCenter  = "Infrastructure-Core"
   }
 }
 
@@ -22,10 +22,23 @@ resource "random_id" "bucket_suffix" {
 resource "aws_s3_bucket" "terraform_state" {
   bucket = "terraform-state-liftshift-${random_id.bucket_suffix.hex}"
 
-  # Protección contra borrado accidental
-  lifecycle {
-    prevent_destroy = true
-  }
+  # =========================================================================
+  # 🛡️ INTERRUPTOR DE SEGURIDAD DEL BACKEND
+  # =========================================================================
+  
+  # --- MODO TALLER (ACTIVO) ---
+  # Permite destruir el bucket aunque tenga archivos (versiones) dentro.
+  # Úsalo solo para laboratorios o pruebas.
+  force_destroy = true 
+
+  # --- MODO PRODUCCIÓN (DESACTIVADO) ---
+  # Para PROTEGER este backend de borrado accidental:
+  # 1. Cambia force_destroy = false (o borra la línea).
+  # 2. Quita los comentarios (#) de las siguientes 3 líneas:
+  # lifecycle {
+  #   prevent_destroy = true
+  # }
+  # =========================================================================
 
   # ¡AQUÍ ESTÁ LA MAGIA FINOPS!
   tags = local.common_tags
@@ -53,7 +66,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "default" {
 # 4. TABLA DYNAMODB (Con Etiquetas FinOps)
 resource "aws_dynamodb_table" "terraform_locks" {
   name         = "terraform-locks-liftshift"
-  billing_mode = "PAY_PER_REQUEST" 
+  billing_mode = "PAY_PER_REQUEST"
   hash_key     = "LockID"
 
   attribute {
@@ -61,7 +74,6 @@ resource "aws_dynamodb_table" "terraform_locks" {
     type = "S"
   }
 
-  # ¡AQUÍ ESTÁ LA MAGIA FINOPS!
   tags = local.common_tags
 }
 
