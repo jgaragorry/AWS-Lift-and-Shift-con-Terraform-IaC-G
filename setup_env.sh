@@ -1,4 +1,3 @@
-cat <<EOF > setup_env.sh
 #!/bin/bash
 # ==========================================
 # SETUP DE ENTORNO - AWS LIFT & SHIFT
@@ -51,7 +50,3 @@ fi
 
 echo ""
 echo "🎉 ¡ENTORNO LISTO! Ahora puedes ir a la carpeta 'bootstrap'."
-EOF
-
-# Dar permisos de ejecución
-chmod +x setup_env.sh
