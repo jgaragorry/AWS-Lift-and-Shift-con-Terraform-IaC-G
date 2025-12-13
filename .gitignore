@@ -1,0 +1,17 @@
+cat <<EOF > .gitignore
+# Terraform local directories
+**/.terraform/*
+
+# Terraform state files
+*.tfstate
+*.tfstate.*
+
+# Crash logs
+crash.log
+
+# Exclude sensitive vars and plans
+*.tfvars
+*.tfplan
+override.tf
+EOF
+*.pem
