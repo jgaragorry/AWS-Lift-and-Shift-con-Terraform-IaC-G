@@ -1,4 +1,3 @@
-cat <<EOF > .gitignore
 # Terraform local directories
 **/.terraform/*
 
@@ -13,5 +12,4 @@ crash.log
 *.tfvars
 *.tfplan
 override.tf
-EOF
 *.pem
